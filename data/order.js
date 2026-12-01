@@ -1,7 +1,7 @@
 /* Ordre commun à la page d'accueil et au menu.
    Modifiable visuellement avec _ordre.html. */
 window.PROJECT_ORDER = [
-  "musique::La Fève::Teaser annonce Accor Arena",
+  "musique::La Fève::Annonce Accor Arena",
   "musique::Miki::tu dégages (JTWYA)",
   "musique::Tayc::Merci",
   "fashion::Jean Paul Gaultier × Ludovic de Saint Sernin::Haute Couture",

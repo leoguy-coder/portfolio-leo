@@ -15,7 +15,7 @@
 
 window.PROJECTS = [
   // ---------- MUSIQUE ----------
-  { cat:"musique", client:"La Fève", title:"Teaser annonce Accor Arena",
+  { cat:"musique", client:"La Fève", title:"Annonce Accor Arena",
     role:"Executive Producer", loop:"la-feve-accor-arena", video:"assets/videos/la-feve-accor-arena.mp4", format:"4:3" },
 
   { cat:"musique", client:"Miki", title:"tu dégages (JTWYA)",

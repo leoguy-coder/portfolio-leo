@@ -65,6 +65,14 @@
 <!-- Projets (injectés) -->
 <main id="projects"></main>
 
+<dialog class="project-player" id="projectPlayer" aria-labelledby="projectPlayerTitle" data-lenis-prevent>
+  <div class="project-player__bar">
+    <h2 id="projectPlayerTitle"></h2>
+    <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+  </div>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
 <!-- Contact -->
 <section class="contact" id="contact">
   <h2>Parlons<br>projet</h2>

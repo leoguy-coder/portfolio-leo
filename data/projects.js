@@ -4,6 +4,7 @@
 
    cat   : "musique" | "fashion"
    yt    : ID YouTube — la vignette du menu et le lien au clic en découlent
+   video : chemin du MP4 complet pour une lecture sur le site.
    loop  : fichier dans assets/loops/ — boucle muette jouée au scroll.
            Absent → on retombe sur la vignette YouTube (image fixe).
    loopZoom : zoom d'affichage facultatif pour masquer les bandes intégrées.
@@ -14,6 +15,15 @@
 
 window.PROJECTS = [
   // ---------- MUSIQUE ----------
+  { cat:"musique", client:"La Fève", title:"Teaser annonce Accor Arena",
+    role:"Executive Producer", loop:"la-feve-accor-arena", video:"assets/videos/la-feve-accor-arena.mp4", format:"4:3" },
+
+  { cat:"musique", client:"Miki", title:"tu dégages (JTWYA)",
+    role:"Production Manager", yt:"q1urZ-3EPxY" },
+
+  { cat:"musique", client:"Tayc", title:"Merci",
+    role:"Executive Producer", yt:"CnAt5HUS4rg" },
+
   { cat:"musique", client:"Angélique Kidjo × Pharrell Williams × Quavo", title:"Bando",
     role:"Coordination", yt:"TdLN4uqTJL4", loop:"bando", loopZoom:1.225 },
 

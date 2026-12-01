@@ -49,6 +49,7 @@
 
     var media, still = "";
     if (p.loop) {
+      if (p.format === "4:3") still = " is-four-three";
       // Poster local extrait de la boucle : plus net que la vignette YouTube
       media =
         '<video muted loop playsinline preload="none" ' +
@@ -68,6 +69,11 @@
       ? '<a class="project__link" href="' + watch(p.yt) + '" target="_blank" rel="noopener" ' +
         'aria-label="Voir ' + p.title + ' sur YouTube"></a>'
       : "";
+    if (p.video) {
+      link = '<a class="project__link" href="' + p.video + '" data-video-title="' +
+        p.client + ' — ' + p.title + '" aria-haspopup="dialog">' +
+        '<span class="project__play">Lire le teaser</span></a>';
+    }
 
     // Composition : titre en haut, client en bas — tous deux en rouge sur la vidéo
     sec.innerHTML =
@@ -146,7 +152,7 @@
     : null;
 
   P.forEach(function (p, i) {
-    var a = document.createElement(p.yt ? "a" : "div");
+    var a = document.createElement(p.yt || p.video ? "a" : "div");
     a.className = "mrow";
     a.dataset.cat = p.cat;
     if (p.loopZoom) a.style.setProperty("--loop-zoom", p.loopZoom);
@@ -154,6 +160,10 @@
       a.href = watch(p.yt);
       a.target = "_blank";
       a.rel = "noopener";
+    } else if (p.video) {
+      a.href = p.video;
+      a.dataset.videoTitle = p.client + " — " + p.title;
+      a.setAttribute("aria-haspopup", "dialog");
     } else if (p.loop) {
       a.tabIndex = 0;
     }
@@ -212,6 +222,36 @@
   /* Ouverture / fermeture du menu */
   var menuBtn = document.getElementById("menuBtn");
   var lenis = null;
+  var player = document.getElementById("projectPlayer");
+  var playerVideo = player.querySelector("video");
+  var pausedVideos = [];
+
+  function openProjectVideo(event) {
+    var link = event.target.closest("a[data-video-title]");
+    if (!link || !player.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    document.getElementById("projectPlayerTitle").textContent = link.dataset.videoTitle;
+    stopMenuPreview();
+    pausedVideos = Array.from(document.querySelectorAll(".hero video, #projects video"))
+      .filter(function (video) { return !video.paused; });
+    pausedVideos.forEach(function (video) { video.pause(); });
+    if (lenis) lenis.stop();
+    player.showModal();
+    playerVideo.src = link.href;
+    playerVideo.play().catch(function () {});
+  }
+
+  player.addEventListener("close", function () {
+    playerVideo.pause();
+    playerVideo.removeAttribute("src");
+    playerVideo.load();
+    if (lenis && !menu.classList.contains("open")) lenis.start();
+    pausedVideos.forEach(function (video) { video.play().catch(function () {}); });
+    pausedVideos = [];
+  });
+  host.addEventListener("click", openProjectVideo);
 
   function setMenu(open) {
     stopMenuPreview();
@@ -227,9 +267,12 @@
   menuBtn.addEventListener("click", function () {
     setMenu(!menu.classList.contains("open"));
   });
-  menuList.addEventListener("click", function () { setMenu(false); });
+  menuList.addEventListener("click", function (event) {
+    openProjectVideo(event);
+    if (!event.defaultPrevented) setMenu(false);
+  });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setMenu(false);
+    if (e.key === "Escape" && !player.open) setMenu(false);
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stopMenuPreview();

@@ -180,6 +180,7 @@ img,video{display:block;max-width:100%}
   object-fit:cover;
 }
 .project__frame video{transform:scale(var(--loop-zoom,1));transform-origin:center}
+.project__frame.is-four-three{aspect-ratio:4/3}
 
 /* Composition en surimpression : titre en haut, client en bas */
 .project__title{
@@ -214,6 +215,32 @@ img,video{display:block;max-width:100%}
   position:absolute;inset:0;z-index:6;
   cursor:none;                 /* c'est le curseur « VIEW » qui prend le relais */
 }
+.project__play{
+  position:absolute;right:var(--pad);bottom:var(--pad);
+  border:1px solid rgba(255,255,255,.55);border-radius:100px;
+  padding:12px 16px;color:#fff;background:rgba(0,0,0,.7);
+  font-size:14px;cursor:pointer;
+}
+.project__link:focus-visible .project__play{outline:2px solid #fff;outline-offset:3px}
+
+html:has(.project-player[open]){overflow:hidden}
+.project-player{
+  position:fixed;inset:0;margin:auto;padding:0;
+  width:min(94vw,calc((100dvh - 86px) * 4 / 3),1200px);
+  max-width:none;max-height:none;border:0;
+  background:#000;color:#fff;
+}
+.project-player::backdrop{background:rgba(0,0,0,.92)}
+.project-player__bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 0;
+}
+.project-player__bar h2{font-size:clamp(14px,2.4vw,18px);font-weight:500}
+.project-player__bar button{
+  min-height:44px;padding:0 12px;border:1px solid #666;background:#000;
+  color:#fff;font:inherit;font-size:14px;cursor:pointer;
+}
+.project-player video{width:100%;aspect-ratio:4/3;background:#000}
 
 /* Projet sans vidéo locale : la vignette respire légèrement */
 .project__frame.is-still img{animation:drift 14s ease-in-out infinite alternate}
